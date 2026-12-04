@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaLab — Suara &amp; Video Hewan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#FFFDF7] text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/95 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xl flex items-center justify-center shadow">🐾</span>
+        <div>
+          <span class="font-display font-bold text-xl text-slate-900">MediaLab</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+            Suara &amp; Video Hewan
+          </span>
+        </div>
+      </div>
+
+      <button id="btnStop" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 cursor-pointer">
+        ⏹ Stop
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Panel Atas & Tombol Ganti Hewan -->
+    <section class="mengambang kartu-cerah rounded-[2rem] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+            ✨ Tekan Hewan untuk Ganti &amp; Bunyikan Suara
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            Pengenalan Suara &amp; Video Hewan
+          </h1>
+          <p class="text-sm text-slate-600">
+            Pilih Kucing, Anjing, Gajah, atau Sapi untuk mendengarkan suara dan menonton videonya.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 min-w-[210px]">
+          <span class="text-xs font-bold text-amber-700 block">HEWAN AKTIF</span>
+          <div class="flex items-center gap-2.5 mt-1">
+            <span id="aktifEmoji" class="text-3xl">🐱</span>
+            <div>
+              <p id="aktifNama" class="font-display text-xl font-bold text-slate-900">Kucing</p>
+              <p id="aktifSuara" class="text-xs font-bold text-orange-600">"Meong"</p>
+            </div>
+          </div>
+          <p id="statusTeks" class="text-xs text-slate-600 mt-1.5 font-medium">Siap digunakan</p>
+        </div>
+      </div>
+
+      <!-- Tombol Ganti Hewan Langsung -->
+      <div id="tombolGantiWrap" class="flex flex-wrap gap-2.5 pt-2 border-t border-amber-100">
+        <button type="button" data-hewan="kucing" class="btn-ganti-hewan px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm cursor-pointer">
+          🐱 Kucing
+        </button>
+        <button type="button" data-hewan="anjing" class="btn-ganti-hewan px-4 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold text-sm cursor-pointer">
+          🐶 Anjing
+        </button>
+        <button type="button" data-hewan="gajah" class="btn-ganti-hewan px-4 py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-500 text-slate-950 font-bold text-sm cursor-pointer">
+          🐘 Gajah
+        </button>
+        <button type="button" data-hewan="sapi" class="btn-ganti-hewan px-4 py-2.5 rounded-2xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm cursor-pointer">
+          🐮 Sapi
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Kartu Hewan Mengambang -->
+    <section>
+      <h2 class="font-display text-2xl font-bold text-slate-900 mb-4">Daftar Hewan</h2>
+      <div id="gridHewan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Area Khusus: Mendengarkan Suara & Menonton Video -->
+    <section id="areaPlayer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Area Mendengarkan Suara -->
+      <div class="lg:col-span-5 mengambang kartu-cerah rounded-[2rem] p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase text-orange-500">Mendengarkan Suara</span>
+            <h2 id="judulAudio" class="font-display text-2xl font-bold text-slate-900">Suara Kucing</h2>
+          </div>
+          <span class="text-2xl">🎧</span>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100 to-sky-100 border border-amber-200 h-48 flex items-center justify-center">
+          <img id="fotoAktif" alt="Foto hewan" class="hidden w-full h-full object-cover" />
+          <span id="emojiAktif" class="text-7xl">🐱</span>
+        </div>
+
+        <button id="btnPutarSuara" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-white font-bold text-base shadow cursor-pointer">
+          🔊 Putar Suara Hewan
+        </button>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+          <p id="labelAudio" class="text-xs font-bold text-slate-700">Audio: nada dasar</p>
+          <audio id="playerAudio" controls class="w-full h-10"></audio>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-100">
+            <span class="text-slate-500 block font-semibold">Habitat</span>
+            <span id="teksHabitat" class="font-bold text-slate-800 mt-0.5 block"></span>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+            <span class="text-slate-500 block font-semibold">Makna Suara</span>
+            <span id="teksMakna" class="font-bold text-slate-800 mt-0.5 block"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Menonton Video -->
+      <div class="lg:col-span-7 mengambang kartu-cerah rounded-[2rem] p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600">Menonton Video</span>
+            <h2 id="judulVideo" class="font-display text-2xl font-bold text-slate-900">Video Kucing</h2>
+          </div>
+          <span class="text-2xl">🎬</span>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden bg-slate-900 border-2 border-sky-200 aspect-video flex items-center justify-center">
+          <video id="playerVideo" class="w-full h-full object-cover hidden" controls playsinline></video>
+
+          <div id="boxVideoKosong" class="p-6 text-center text-white space-y-2">
+            <div id="emojiVideoKosong" class="text-6xl">🐱</div>
+            <p class="font-display text-lg font-bold">Video Belum Diisi</p>
+            <p id="labelVideo" class="text-xs text-slate-300">
+              Atur path video di media-config.js
+            </p>
+          </div>
+        </div>
+
+        <p id="teksDeskripsi" class="text-sm text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-100"></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="media-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
